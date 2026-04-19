@@ -1,0 +1,21 @@
+{
+  "precision": 0.05931034482758621,
+  "recall": 0.8775510204081632,
+  "f1_score": 0.1111111111111111,
+  "accuracy": 0.9758435448193532,
+  "roc_auc": 0.9543452404878665,
+  "confusion_matrix": [
+    [
+      55500,
+      1364
+    ],
+    [
+      12,
+      86
+    ]
+  ],
+  "true_positives": 86,
+  "false_positives": 1364,
+  "true_negatives": 55500,
+  "false_negatives": 12
+}

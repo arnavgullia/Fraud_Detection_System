@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(90deg, var(--green) 50%, var(--red) 50%);
+        }
+
+        /* Split Background with Gradients */
+        .background-split {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            z-index: -2;
+        }
+
+        .left-bg {
+            width: 50%;
+            background: linear-gradient(135deg, #1e8449, #2ecc71);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.3);
+        }
+
+        .right-bg {
+            width: 50%;
+            background: linear-gradient(135deg, #922b21, #e74c3c);
+        }
+
+        /* Currency Rain Animation */
+        .currency-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .currency {
+            position: absolute;
+            top: -150px;
+            opacity: 0.9;
+            animation: fall linear infinite;
+            pointer-events: none;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg);
+            }
+        }
+
+        /* UI Content */
+        .portal-container {
+            position: relative;
+            text-align: center;
+            padding: 50px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            max-width: 800px;
+            width: 90%;
+            animation: fadeIn 1s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            letter-spacing: 4px;
+        }
+
+        p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+            font-size: 1.3rem;
+            font-weight: 300;
+        }
+
+        /* Toggle Buttons */
+        .button-group {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .portal-btn {
+            position: relative;
+            padding: 18px 40px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: white;
+            background: var(--glass);
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 50px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .portal-btn:hover {
+            background: white;
+            color: #1a1a1a;
+            transform: scale(1.08);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .portal-container::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            opacity: 0.2;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-split">
+        <div class="left-bg"></div>
+        <div class="right-bg"></div>
+    </div>
+
+    <div class="currency-rain" id="rainContainer"></div>
+
+    <div class="portal-container">
+        <h1>FRAUD SENTINEL</h1>
+        <p>Intelligent Financial Protection System</p>
+        
+        <div class="button-group">
+            <a href="/prediction-page" class="portal-btn">Prediction</a>
+            <a href="/dashboard-page" class="portal-btn">Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        const usdImg = "{{ url_for('static', filename='img/usd_note.png') }}";
+        const inrImg = "{{ url_for('static', filename='img/inr_note.png') }}";
+
+        function createCurrency() {
+            const container = document.getElementById('rainContainer');
+            if(!container) return;
+
+            const noteImg = document.createElement('img');
+            noteImg.className = 'currency';
+            noteImg.src = Math.random() > 0.5 ? usdImg : inrImg;
+            
+            const startPos = Math.random() * window.innerWidth;
+            const duration = Math.random() * 4 + 4; // 4-8 seconds
+            const width = Math.random() * 80 + 70; // 70-150px
+            
+            noteImg.style.left = startPos + 'px';
+            noteImg.style.width = width + 'px';
+            noteImg.style.height = 'auto'; 
+            noteImg.style.animationDuration = duration + 's';
+            
+            container.appendChild(noteImg);
+            
+            setTimeout(() => {
+                noteImg.remove();
+            }, duration * 1000);
+        }
+
+        setInterval(createCurrency, 300);
+    </script>
+</body>
+</html>

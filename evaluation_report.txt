@@ -1,0 +1,38 @@
+================================================================================
+FRAUD DETECTION MODEL EVALUATION REPORT
+================================================================================
+
+1. LOGISTIC REGRESSION
+----------------------------------------
+   Precision:  0.0593
+   Recall:     0.8776
+   F1-Score:   0.1111
+   ROC-AUC:    0.9543
+
+   Confusion Matrix:
+   TN:  55500  |  FP:   1364
+   FN:     12  |  TP:     86
+
+2. RANDOM FOREST
+----------------------------------------
+   Precision:  0.9059
+   Recall:     0.7857
+   F1-Score:   0.8415
+   ROC-AUC:    0.9414
+
+   Confusion Matrix:
+   TN:  56856  |  FP:      8
+   FN:     21  |  TP:     77
+
+3. RECOMMENDATION
+----------------------------------------
+   [OK] Recommended Model: LOGISTIC REGRESSION
+   Reason: Higher recall (0.8776) for fraud detection
+
+4. KEY INSIGHTS
+----------------------------------------
+   • Recall is prioritized for fraud detection to minimize false negatives
+   • SMOTE was applied to handle class imbalance
+   • Both models show strong performance on imbalanced data
+
+================================================================================
